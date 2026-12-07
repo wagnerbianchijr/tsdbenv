@@ -2,12 +2,12 @@
 
 PostgreSQL + TimescaleDB environment manager via container. Spin up isolated local database environments with one command.
 
-![PostgreSQL 18+](https://img.shields.io/badge/PostgreSQL-18%2B-336791?logo=postgresql&logoColor=white)
-![TimescaleDB 2.29.0+](https://img.shields.io/badge/TimescaleDB-2.29.0%2B-0A1A29?logo=timescale&logoColor=white)
+![PostgreSQL 19+](https://img.shields.io/badge/PostgreSQL-19%2B-336791?logo=postgresql&logoColor=white)
+![TimescaleDB 2.32.0+](https://img.shields.io/badge/TimescaleDB-2.32.0%2B-0A1A29?logo=timescale&logoColor=white)
 ![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab?logo=python&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Supported-2496ED?logo=docker&logoColor=white)
 ![Podman](https://img.shields.io/badge/Podman-Supported-892CA0?logo=podman&logoColor=white)
-![License MIT](https://img.shields.io/badge/License-MIT-green)
+![License GPL-2.0](https://img.shields.io/badge/License-GPL--2.0-blue)
 
 ## Overview
 

@@ -9,6 +9,7 @@ setup(
     author="Wagner Bianchi",
     author_email="wagnerbianchijr@gmail.com",
     description="PostgreSQL + TimescaleDB environment manager via Docker",
+    license="GPL-2.0-only",
     url="https://github.com/wagnerbianchijr/tsdbenv.git",
     packages=find_packages(where="src"),
     package_dir={"": "src"},
