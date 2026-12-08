@@ -7,7 +7,7 @@ class Tsdbenv < Formula
   url "https://github.com/wagnerbianchijr/tsdbenv/archive/refs/heads/main.zip"
   version "0.1.0"
   sha256 "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-  license "MIT"
+  license "GPL-2.0-only"
 
   depends_on "python@3.11"
   depends_on "docker"
