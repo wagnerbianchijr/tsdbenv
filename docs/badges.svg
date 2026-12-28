@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="766" height="20" role="img" aria-label="PostgreSQL 19 plus, TimescaleDB 2.32.0 plus, Python 3.10 plus, Docker supported, Podman supported, License GPL-2.0-only">
+  <title>Project badges</title>
+  <linearGradient id="b" x2="0" y2="100%">
+    <stop offset="0" stop-color="#bbb" stop-opacity=".1"/>
+    <stop offset="1" stop-opacity=".1"/>
+  </linearGradient>
+  <clipPath id="r"><rect width="766" height="20" rx="3"/></clipPath>
+  <g clip-path="url(#r)" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <path fill="#555" d="M0 0h83v20H0z"/><path fill="#336791" d="M83 0h42v20H83z"/>
+    <path fill="#555" d="M125 0h78v20h-78z"/><path fill="#0A1A29" d="M203 0h50v20h-50z"/>
+    <path fill="#555" d="M253 0h46v20h-46z"/><path fill="#3776AB" d="M299 0h44v20h-44z"/>
+    <path fill="#555" d="M343 0h39v20h-39z"/><path fill="#2496ED" d="M382 0h54v20h-54z"/>
+    <path fill="#555" d="M436 0h39v20h-39z"/><path fill="#892CA0" d="M475 0h54v20h-54z"/>
+    <path fill="#555" d="M529 0h47v20h-47z"/><path fill="#2F855A" d="M576 0h190v20H576z"/>
+    <path fill="url(#b)" d="M0 0h766v20H0z"/>
+  </g>
+  <g fill="#fff" text-anchor="middle">
+    <text x="41.5" y="14">PostgreSQL</text><text x="104" y="14">19+</text>
+    <text x="164" y="14">TimescaleDB</text><text x="228" y="14">2.32.0+</text>
+    <text x="276" y="14">Python</text><text x="321" y="14">3.10+</text>
+    <text x="362" y="14">Docker</text><text x="409" y="14">Supported</text>
+    <text x="455" y="14">Podman</text><text x="502" y="14">Supported</text>
+    <text x="552.5" y="14">License</text><text x="671" y="14">GPL-2.0-only</text>
+  </g>
+</svg>
