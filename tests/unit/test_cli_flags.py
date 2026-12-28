@@ -47,6 +47,84 @@ def test_root_engine_flags(engine_option, engine, repeat):
     init_state.assert_called_once_with(Engine(engine), verbose=True)
 
 
+def _container(name: str, docker_id: str) -> Container:
+    return Container(
+        name=name,
+        postgres_version="16",
+        timescaledb_version="2.22.1",
+        created_at=cli.datetime.now(),
+        last_accessed_at=cli.datetime.now(),
+        docker_id=docker_id,
+        tsdbadmin_password="secret",
+    )
+
+
+@pytest.mark.parametrize("repeat", range(3))
+def test_list_shows_container_status(repeat):
+    state = _state()
+    state.state_tracker.load_containers.return_value = [
+        _container("db-up", "id-up"),
+        _container("db-down", "id-down"),
+        _container("db-gone", "id-gone"),
+    ]
+    state.state_tracker.get_stale_containers.return_value = []
+    statuses = {"id-up": "running", "id-down": "exited", "id-gone": "missing"}
+    state.docker_client.get_container_status.side_effect = statuses.__getitem__
+
+    with (
+        patch.object(cli, "cli_state", state),
+        patch.object(cli, "init_cli_state"),
+    ):
+        result = CliRunner().invoke(cli.main, ["list"])
+
+    assert result.exit_code == 0, result.output
+    lines = result.output.splitlines()
+    header = next(line for line in lines if line.startswith("Name"))
+    assert header.split() == ["Name", "PG", "TSDB", "IP", "Port", "Engine", "Status"]
+    rows = {
+        line.split()[0]: line.split()[-1] for line in lines if line.startswith("db-")
+    }
+    assert rows == {"db-up": "running", "db-down": "exited", "db-gone": "missing"}
+
+
+@pytest.mark.parametrize("repeat", range(3))
+def test_list_handles_postgres_only_container(repeat):
+    state = _state()
+    container = _container("db-pg", "id-pg")
+    container.timescaledb_version = None
+    state.state_tracker.load_containers.return_value = [container]
+    state.state_tracker.get_stale_containers.return_value = []
+    state.docker_client.get_container_status.return_value = "running"
+
+    with (
+        patch.object(cli, "cli_state", state),
+        patch.object(cli, "init_cli_state"),
+    ):
+        result = CliRunner().invoke(cli.main, ["list"])
+
+    assert result.exit_code == 0, result.output
+    row = next(line for line in result.output.splitlines() if line.startswith("db-pg"))
+    assert row.split() == ["db-pg", "16", "-", "127.0.0.1", "5432", "docker", "running"]
+
+
+@pytest.mark.parametrize("repeat", range(3))
+def test_list_without_engine_shows_na_status(repeat):
+    state = _state()
+    state.docker_client = None
+    state.state_tracker.load_containers.return_value = [_container("db-one", "id-1")]
+    state.state_tracker.get_stale_containers.return_value = []
+
+    with (
+        patch.object(cli, "cli_state", state),
+        patch.object(cli, "init_cli_state"),
+    ):
+        result = CliRunner().invoke(cli.main, ["list"])
+
+    assert result.exit_code == 0, result.output
+    row = next(line for line in result.output.splitlines() if line.startswith("db-one"))
+    assert row.split()[-1] == "n/a"
+
+
 @pytest.mark.parametrize("repeat", range(3))
 @pytest.mark.parametrize(
     ("init_option", "tablespaces_option"),

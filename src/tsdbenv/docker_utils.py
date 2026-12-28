@@ -324,6 +324,21 @@ class DockerClient:
             return ""
         return "\nLast container log lines:\n" + "\n".join(lines)
 
+    def get_container_status(self, container_id: str) -> str:
+        """Return the engine-reported status of a container.
+
+        Returns the engine status (running, exited, paused, ...), "missing" if
+        the engine no longer knows the container, or "unknown" on any other
+        engine error.
+        """
+        try:
+            container = self.client.containers.get(container_id)
+            return container.status or "unknown"
+        except docker.errors.NotFound:
+            return "missing"
+        except Exception:
+            return "unknown"
+
     def list_containers(self) -> List[Dict]:
         """List all containers (running + stopped).
 
