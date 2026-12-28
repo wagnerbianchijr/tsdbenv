@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+
+- `tsdbenv list` shows a `Status` column with the live container state reported
+  by the engine (`running`, `exited`, `paused`, `missing`, `unknown`, or `n/a`).
+
+### Fixed
+
+- `tsdbenv list` no longer crashes when a PostgreSQL-only environment is
+  registered; the `TSDB` column shows `-` for it.
+
 ## [1.3.1] - 2026-11-20
 
 ### Added

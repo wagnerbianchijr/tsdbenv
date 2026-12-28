@@ -486,13 +486,24 @@ def list_cmd():
             cli_state.state_tracker.delete_container(s.name)
 
     click.echo(
-        f"\n{'Name':<15} {'PG':<5} {'TSDB':<10} {'IP':<15} {'Port':<6} {'Engine':<8}"
+        f"\n{'Name':<15} {'PG':<5} {'TSDB':<10} {'IP':<15} {'Port':<6} "
+        f"{'Engine':<8} {'Status':<10}"
     )
-    click.echo("-" * 65)
+    click.echo("-" * 76)
     for c in containers:
+        status = _container_status(c.docker_id)
+        tsdb_version = c.timescaledb_version or "-"
         click.echo(
-            f"{c.name:<15} {c.postgres_version:<5} {c.timescaledb_version:<10} {c.bind_ip:<15} {c.port:<6} {c.engine:<8}"
+            f"{c.name:<15} {c.postgres_version:<5} {tsdb_version:<10} "
+            f"{c.bind_ip:<15} {c.port:<6} {c.engine:<8} {status:<10}"
         )
+
+
+def _container_status(docker_id: str) -> str:
+    """Return the engine status for a tracked container, or n/a without an engine."""
+    if cli_state.docker_client is None:
+        return "n/a"
+    return cli_state.docker_client.get_container_status(docker_id)
 
 
 @main.command()

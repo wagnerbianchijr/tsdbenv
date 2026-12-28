@@ -205,11 +205,16 @@ tsdbenv list
 
 Output:
 ```
-Name            PG    TSDB       IP              Port   Engine  
------------------------------------------------------------------
-tsdb-04d30960   14    2.10.0     127.0.0.1       5433   docker  
-tsdb-abcd1234   15    2.11.0     127.0.0.1       5434   podman  
+Name            PG    TSDB       IP              Port   Engine   Status    
+----------------------------------------------------------------------------
+tsdb-04d30960   14    2.10.0     127.0.0.1       5433   docker   running   
+tsdb-abcd1234   15    2.11.0     127.0.0.1       5434   podman   exited    
 ```
+
+The `Status` column is the live state reported by the container engine
+(`running`, `exited`, `paused`, ...). It shows `missing` when the engine no
+longer knows the container, `unknown` when the engine returns an error, and
+`n/a` when the engine is not reachable.
 
 ### logs
 Show container logs.

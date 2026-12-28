@@ -413,6 +413,34 @@ def test_get_container_logs():
         fake_container.logs.assert_called_once_with(stdout=True, stderr=True)
 
 
+@pytest.mark.parametrize("engine_status", ["running", "exited", "paused"])
+def test_get_container_status_reports_engine_status(mock_docker_client, engine_status):
+    """get_container_status returns the status the engine reports."""
+    client = DockerClient()
+    fake_container = MagicMock()
+    fake_container.status = engine_status
+    mock_docker_client.containers.get.return_value = fake_container
+
+    assert client.get_container_status("abc123") == engine_status
+    mock_docker_client.containers.get.assert_called_once_with("abc123")
+
+
+def test_get_container_status_missing(mock_docker_client):
+    """get_container_status returns 'missing' when the engine lost the container."""
+    client = DockerClient()
+    mock_docker_client.containers.get.side_effect = docker.errors.NotFound("gone")
+
+    assert client.get_container_status("abc123") == "missing"
+
+
+def test_get_container_status_engine_error(mock_docker_client):
+    """get_container_status returns 'unknown' on any other engine error."""
+    client = DockerClient()
+    mock_docker_client.containers.get.side_effect = docker.errors.APIError("boom")
+
+    assert client.get_container_status("abc123") == "unknown"
+
+
 def test_list_containers():
     """Test listing containers."""
     with patch("tsdbenv.docker_utils.docker.from_env") as mock_from_env:
